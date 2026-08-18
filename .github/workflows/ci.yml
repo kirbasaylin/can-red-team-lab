@@ -1,0 +1,15 @@
+name: can-lab-ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Build C++ SocketCAN tool
+        run: make -C cpp
+      - name: Attack/defense regression tests (virtual bus)
+        run: pytest -q tests/
