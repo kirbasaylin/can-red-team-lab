@@ -6,12 +6,12 @@
 An automotive CAN-bus penetration-testing lab built around an **emulated
 vehicle**. It provides ECU emulation, traffic capture, replay, fuzzing,
 arbitration-ID discovery, and UDS diagnostic-session testing against an
-intentionally weak diagnostic server — then closes the loop with defenses
+intentionally weak diagnostic server, then closes the loop with defenses
 (cadence-based intrusion detection and SecOC-style message authentication) and
 regression tests that prove the attacks are caught.
 
 > ⚠️ **Scope & ethics.** The target is an emulated ECU that lives entirely on a
-> CAN bus you create — by default python-can's in-process *virtual* bus (no
+> CAN bus you create, by default python-can's in-process *virtual* bus (no
 > kernel modules, no root), optionally a Linux SocketCAN `vcan0`. Nothing here
 > talks to a real vehicle. CAN fuzzing/injection on a real car is dangerous and
 > illegal without authorization; this lab exists to learn the protocol and its
